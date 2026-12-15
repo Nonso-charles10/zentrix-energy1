@@ -1,0 +1,251 @@
+{% extends "base.html" %}
+
+{% block title %}Request a Free Solar Quote | {{ company.name }}{% endblock %}
+
+{% block content %}
+
+<!-- Header -->
+<section class="bg-brand-navy text-white py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <span
+            class="inline-flex items-center gap-1.5 bg-emerald-500/20 text-emerald-300 text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full mb-5">
+            <svg class="w-3.5 h-3.5 text-amber-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2.2"
+                stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                    d="m3.75 13.5 10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75Z" />
+            </svg>
+            <span>{{ company.tagline }}</span>
+        </span>
+
+        <h1 class="text-3xl sm:text-4xl font-extrabold">Get Your Free Solar Quote</h1>
+        <p class="mt-3 max-w-2xl mx-auto text-slate-300 text-lg">
+            Fill out the form below or call us on <a href="tel:{{ company.phone }}"
+                class="text-emerald-400 font-bold underline">{{ company.phone }}</a>. Our engineers will respond with a
+            tailored proposal.
+        </p>
+    </div>
+</section>
+
+<!-- Main Contact & Quote Grid -->
+<section class="py-16 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+
+            <!-- Left Column: Direct Contact Info -->
+            <div class="space-y-6">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                    <h2 class="text-xl font-bold text-slate-900">Talk to an Engineer</h2>
+                    <p class="text-sm text-slate-600 mt-2">
+                        Prefer instant guidance on sizing your inverter, battery bank, or Pay Small Small plan? Reach
+                        our team directly.
+                    </p>
+
+                    <div class="mt-6 space-y-4 text-sm">
+                        <div class="flex items-start gap-3">
+                            <span class="bg-emerald-50 text-emerald-600 p-2 rounded-lg shrink-0 mt-0.5">
+                                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8"
+                                    stroke="currentColor" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z" />
+                                </svg>
+                            </span>
+
+                            <div>
+                                <div class="font-semibold text-slate-900">Phone &amp; WhatsApp</div>
+                                <a href="tel:{{ company.phone }}"
+                                    class="text-emerald-600 font-bold text-base hover:underline">
+                                    {{ company.phone }}
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3">
+                            <span class="bg-emerald-50 text-emerald-600 p-2 rounded-lg shrink-0 mt-0.5">
+                                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8"
+                                    stroke="currentColor" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" />
+                                </svg>
+                            </span>
+
+                            <div>
+                                <div class="font-semibold text-slate-900">Email</div>
+                                <a href="mailto:{{ company.email }}" class="text-slate-600 hover:text-emerald-600">
+                                    {{ company.email }}
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3">
+                            <span class="bg-emerald-50 text-emerald-600 p-2 rounded-lg shrink-0 mt-0.5">
+                                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8"
+                                    stroke="currentColor" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
+                                </svg>
+                            </span>
+
+                            <div>
+                                <div class="font-semibold text-slate-900">Service Coverage</div>
+                                <p class="text-slate-600">{{ company.location }}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-5 border-t border-slate-100">
+                        <a href="https://wa.me{{ company.whatsapp }}?text=Hello%20Zentrix%20Energy,%20I%20would%20like%20to%20speak%20with%20an%20engineer%20about%20a%20solar%20installation."
+                            target="_blank" rel="noopener noreferrer"
+                            class="mt-6 w-full inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 px-4 rounded-xl shadow-sm transition-colors">
+                            <svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path
+                                    d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z" />
+                                <path
+                                    d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2.546 20.2a1 1 0 0 0 1.254 1.254l3.032-.892A9.957 9.957 0 0 0 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18a7.954 7.954 0 0 1-4.061-1.112l-.291-.173-3.022.889.889-3.022-.173-.291A7.954 7.954 0 0 1 4 12c0-4.411 3.589-8 8-8s8 3.589 8 8-3.589 8-8 8z" />
+                            </svg>
+                            <span>Chat Instantly on WhatsApp</span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div class="bg-brand-navy text-white p-6 rounded-2xl">
+                    <h3 class="font-bold text-lg text-amber-400">Why Zentrix Energy?</h3>
+                    <ul class="mt-3 space-y-2.5 text-sm text-slate-200">
+                        <li class="flex items-center gap-2">
+                            <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" viewBox="0 0 24 24"
+                                stroke-width="2.5" stroke="currentColor" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+                            </svg>
+                            <span>Tier-1 monocrystalline solar panels</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" viewBox="0 0 24 24"
+                                stroke-width="2.5" stroke="currentColor" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+                            </svg>
+                            <span>Genuine LiFePO4 lithium &amp; tubular batteries</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" viewBox="0 0 24 24"
+                                stroke-width="2.5" stroke="currentColor" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+                            </svg>
+                            <span>Flexible 3–12 month installment options</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" viewBox="0 0 24 24"
+                                stroke-width="2.5" stroke="currentColor" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+                            </svg>
+                            <span>Neat installation within 24–48 hours</span>
+                        </li>
+                    </ul>
+
+                </div>
+            </div>
+
+            <!-- Right Column: Quote Form -->
+            <div class="lg:col-span-2">
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
+                    <h2 class="text-2xl font-bold text-slate-900">Request Installation or Pricing</h2>
+                    <p class="text-sm text-slate-600 mt-1">All fields marked with * are required.</p>
+
+                    <form method="POST" action="{{ url_for('contact') }}" class="mt-6 space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="full_name" class="block text-sm font-semibold text-slate-700 mb-1">Full Name
+                                    *</label>
+                                <input type="text" id="full_name" name="full_name" required
+                                    placeholder="e.g. Chinedu Okafor"
+                                    class="w-full rounded-xl border border-slate-300 px-4 py-3 text-slate-900 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none">
+                            </div>
+
+                            <div>
+                                <label for="phone" class="block text-sm font-semibold text-slate-700 mb-1">Phone /
+                                    WhatsApp Number *</label>
+                                <input type="tel" id="phone" name="phone" required placeholder="e.g. 0803 123 4567"
+                                    class="w-full rounded-xl border border-slate-300 px-4 py-3 text-slate-900 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="email" class="block text-sm font-semibold text-slate-700 mb-1">Email Address
+                                    (Optional)</label>
+                                <input type="email" id="email" name="email" placeholder="you@example.com"
+                                    class="w-full rounded-xl border border-slate-300 px-4 py-3 text-slate-900 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none">
+                            </div>
+
+                            <div>
+                                <label for="location" class="block text-sm font-semibold text-slate-700 mb-1">City /
+                                    Area (e.g. Lekki, Ikeja, Abuja) *</label>
+                                <input type="text" id="location" name="location" required
+                                    placeholder="Enter your location"
+                                    class="w-full rounded-xl border border-slate-300 px-4 py-3 text-slate-900 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="package_interest"
+                                    class="block text-sm font-semibold text-slate-700 mb-1">Preferred Solar
+                                    Package</label>
+                                <select id="package_interest" name="package_interest"
+                                    class="w-full rounded-xl border border-slate-300 px-4 py-3 text-slate-900 bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none">
+                                    {% for pkg in packages %}
+                                    <option value="{{ pkg.name }}" {% if selected_package==pkg.name %}selected{% endif
+                                        %}>
+                                        {{ pkg.name }} ({{ pkg.price }})
+                                    </option>
+                                    {% endfor %}
+                                    <option value="Custom Solar Audit" {% if selected_package=='Custom Solar Audit'
+                                        %}selected{% endif %}>
+                                        Custom Solar Audit / Not Sure Yet
+                                    </option>
+
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="payment_plan"
+                                    class="block text-sm font-semibold text-slate-700 mb-1">Preferred Payment
+                                    Option</label>
+                                <select id="payment_plan" name="payment_plan"
+                                    class="w-full rounded-xl border border-slate-300 px-4 py-3 text-slate-900 bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none">
+                                    <option value="Outright Purchase">Outright Purchase (Full Payment)</option>
+                                    <option value="Pay Small Small (3 Months)">Pay Small Small — 3 Months</option>
+                                    <option value="Pay Small Small (6 Months)">Pay Small Small — 6 Months</option>
+                                    <option value="Pay Small Small (12 Months)">Pay Small Small — 12 Months</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="message" class="block text-sm font-semibold text-slate-700 mb-1">Appliances You
+                                Want to Power / Additional Notes</label>
+                            <textarea id="message" name="message" rows="4"
+                                placeholder="Tell us about your home or office appliances (e.g. 1.5HP Inverter AC, freezer, TVs, fans) or preferred installation date..."
+                                class="w-full rounded-xl border border-slate-300 px-4 py-3 text-slate-900 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none"></textarea>
+                        </div>
+
+                        <button type="submit"
+                            class="w-full inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 px-6 rounded-xl shadow-md transition-colors cursor-pointer">
+                            <span>Submit Quote Request</span>
+                            <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2.2"
+                                stroke="currentColor" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                            </svg>
+                        </button>
+
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}

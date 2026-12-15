@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+
+{% block title %}Solar Packages &amp; Prices | {{ company.name }}{% endblock %}
+
+{% block content %}
+
+<!-- Page Header -->
+<section class="bg-brand-navy text-white py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <span
+            class="inline-flex items-center gap-1.5 bg-emerald-500/20 text-emerald-300 text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full mb-5">
+            <svg class="w-3.5 h-3.5 text-amber-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2.2"
+                stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                    d="m3.75 13.5 10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75Z" />
+            </svg>
+            <span>{{ company.tagline }}</span>
+        </span>
+        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">
+            Solar &amp; Inverter Packages
+        </h1>
+        <p class="mt-4 max-w-2xl mx-auto text-slate-300 text-lg">
+            Transparent pricing for homes, duplexes, and offices across Nigeria. Buy outright or spread payments with
+            our <strong>Pay Small Small</strong> plan.
+        </p>
+    </div>
+</section>
+
+<!-- Packages Cards Grid -->
+<section class="py-16 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {% for pkg in packages %}
+            <div
+                class="relative flex flex-col bg-white rounded-2xl shadow-sm border {% if pkg.badge == 'Most Popular' %}border-emerald-500 ring-2 ring-emerald-500/20{% else %}border-slate-200{% endif %} p-6 hover:shadow-lg transition">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="text-xs font-semibold uppercase tracking-wide text-slate-500">{{ pkg.category }}</span>
+                    <span
+                        class="text-xs font-bold px-2.5 py-1 rounded-full {% if pkg.badge == 'Most Popular' %}bg-emerald-100 text-emerald-800{% else %}bg-amber-100 text-amber-800{% endif %}">
+                        {{ pkg.badge }}
+                    </span>
+                </div>
+
+                <h3 class="text-xl font-bold text-slate-900">{{ pkg.name }}</h3>
+
+                <div class="mt-4 pb-4 border-b border-slate-100">
+                    <div class="text-2xl font-extrabold text-brand-navy">{{ pkg.price }}</div>
+                    <div class="text-sm font-medium text-emerald-600 mt-1">{{ pkg.installment }}</div>
+                </div>
+
+                <div class="mt-4 text-sm text-slate-600 bg-slate-50 p-3 rounded-lg">
+                    <strong class="text-slate-800">Powers:</strong> {{ pkg.powers }}
+                </div>
+
+                <ul class="mt-5 space-y-2.5 text-sm text-slate-700 flex-1">
+                    {% for spec in pkg.specs %}
+                    <li class="flex items-start gap-2">
+                        <span class="text-emerald-600 font-bold">✓</span>
+                        <span>{{ spec }}</span>
+                    </li>
+                    {% endfor %}
+                </ul>
+
+                <div class="mt-6 pt-4 border-t border-slate-100">
+                    <a href="{{ url_for('contact', package=pkg.name) }}"
+                        class="block w-full text-center bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 px-4 rounded-xl transition">
+                        Select Package
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Quick Comparison Table -->
+<section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10">
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Compare Zentrix Packages Side-by-Side</h2>
+            <p class="mt-2 text-slate-600">Find the right capacity for your daily energy demand.</p>
+        </div>
+
+        <div class="overflow-x-auto rounded-2xl border border-slate-200 shadow-sm">
+            <table class="min-w-full divide-y divide-slate-200 text-left text-sm">
+                <thead class="bg-brand-navy text-white">
+                    <tr>
+                        <th class="py-4 px-6 font-semibold">Package</th>
+                        <th class="py-4 px-6 font-semibold">Best For</th>
+                        <th class="py-4 px-6 font-semibold">Outright Price</th>
+                        <th class="py-4 px-6 font-semibold">Monthly Plan</th>
+                        <th class="py-4 px-6 font-semibold">Action</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 bg-white">
+                    {% for pkg in packages %}
+                    <tr class="hover:bg-slate-50">
+                        <td class="py-4 px-6 font-bold text-slate-900">{{ pkg.name }}</td>
+                        <td class="py-4 px-6 text-slate-600">{{ pkg.category }}</td>
+                        <td class="py-4 px-6 font-semibold text-brand-navy">{{ pkg.price }}</td>
+                        <td class="py-4 px-6 text-emerald-700 font-medium">{{ pkg.installment }}</td>
+                        <td class="py-4 px-6">
+                            <a href="{{ url_for('contact', package=pkg.name) }}"
+                                class="inline-block bg-slate-900 hover:bg-emerald-600 text-white text-xs font-semibold px-4 py-2 rounded-lg transition">
+                                Get Quote
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- Custom System Banner -->
+<section class="py-12 bg-emerald-600 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div>
+            <h3 class="text-2xl font-bold">Need a Custom Commercial or Estate Solar Setup?</h3>
+            <p class="text-emerald-100 mt-1">Our engineers conduct full energy audits and design custom 15kVA–100kVA+
+                systems.</p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+            <a href="{{ url_for('contact', package='Custom Solar Audit') }}"
+                class="bg-white text-emerald-800 hover:bg-slate-100 font-bold px-6 py-3 rounded-xl transition">
+                Book Energy Audit
+            </a>
+            <a href="tel:{{ company.phone }}"
+                class="border border-white text-white hover:bg-emerald-700 font-semibold px-6 py-3 rounded-xl transition">
+                Call {{ company.phone }}
+            </a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

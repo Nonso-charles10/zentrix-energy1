@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block title %}Customer Quote Inquiries | {{ company.name }}{% endblock %}
+
+{% block content %}
+
+<!-- Header -->
+<section class="bg-brand-navy text-white py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Staff Lead Portal</span>
+            <h1 class="text-2xl sm:text-3xl font-extrabold mt-1">Submitted Quote &amp; Installation Requests</h1>
+        </div>
+        <div class="flex items-center gap-3">
+            <div class="bg-white/10 px-4 py-2 rounded-xl text-sm">
+                Total Inquiries: <strong class="text-emerald-300 text-lg">{{ inquiries|length }}</strong>
+            </div>
+            <a href="{{ url_for('admin_logout') }}"
+               class="bg-red-500/20 hover:bg-red-500/30 text-red-200 border border-red-400/30 px-4 py-2 rounded-xl text-sm font-semibold transition">
+                Logout
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Inquiries Table -->
+<section class="py-12 bg-slate-50 min-h-[60vh]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        {% if inquiries %}
+        <div class="overflow-x-auto bg-white rounded-2xl shadow-sm border border-slate-200">
+            <table class="min-w-full divide-y divide-slate-200 text-left text-sm">
+                <thead class="bg-slate-100 text-slate-700 font-semibold">
+                    <tr>
+                        <th class="py-3.5 px-5">Date</th>
+                        <th class="py-3.5 px-5">Customer</th>
+                        <th class="py-3.5 px-5">Location</th>
+                        <th class="py-3.5 px-5">Package Interest</th>
+                        <th class="py-3.5 px-5">Payment Plan</th>
+                        <th class="py-3.5 px-5">Notes</th>
+                        <th class="py-3.5 px-5">Quick Action</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200">
+                    {% for item in inquiries %}
+                    <tr class="hover:bg-slate-50 align-top">
+                        <td class="py-4 px-5 text-slate-500 whitespace-nowrap">
+                            {{ item.created_at.strftime('%d %b %Y, %H:%M') }}
+                        </td>
+                        <td class="py-4 px-5">
+                            <div class="font-bold text-slate-900">{{ item.full_name }}</div>
+                            <div class="text-emerald-700 font-medium">{{ item.phone }}</div>
+                            {% if item.email %}
+                            <div class="text-xs text-slate-500">{{ item.email }}</div>
+                            {% endif %}
+                        </td>
+                        <td class="py-4 px-5 text-slate-700">{{ item.location }}</td>
+                        <td class="py-4 px-5 font-semibold text-brand-navy">{{ item.package_interest }}</td>
+                        <td class="py-4 px-5">
+                            <span class="inline-block bg-amber-100 text-amber-800 text-xs font-semibold px-2.5 py-1 rounded-full">
+                                {{ item.payment_plan }}
+                            </span>
+                        </td>
+                        <td class="py-4 px-5 text-slate-600 max-w-xs">
+                            {{ item.message or '—' }}
+                        </td>
+                        <td class="py-4 px-5 whitespace-nowrap">
+                            <a href="tel:{{ item.phone }}"
+                               class="inline-block bg-slate-900 hover:bg-emerald-600 text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition">
+                                Call Lead
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="bg-white rounded-2xl border border-slate-200 p-12 text-center">
+            <div class="text-4xl mb-3">📋</div>
+            <h2 class="text-xl font-bold text-slate-900">No Quote Inquiries Yet</h2>
+            <p class="text-slate-600 mt-1">When customers submit the quote form on your website, their details will appear here automatically.</p>
+            <a href="{{ url_for('contact') }}" class="inline-block mt-5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-5 py-2.5 rounded-xl transition">
+                Test the Quote Form
+            </a>
+        </div>
+        {% endif %}
+
+    </div>
+</section>
+
+{% endblock %}
