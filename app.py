@@ -110,6 +110,11 @@ COMPANY_INFO = {
     "location": "Lagos & Nationwide Delivery, Nigeria",
 }
 
+@app.context_processor
+def inject_company_info():
+    return dict(company=COMPANY_INFO)
+
+
 def send_quote_notification(quote):
     """Sends an instant email alert to Zentrix Energy when a new quote is submitted."""
     if not MAIL_USERNAME or not MAIL_PASSWORD or not NOTIFY_EMAIL:
