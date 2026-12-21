@@ -114,11 +114,14 @@ from urllib.parse import quote
 
 @app.context_processor
 def inject_company_info():
-    raw_phone = str(COMPANY_INFO.get("whatsapp", "")).strip()
+    raw_phone = str(COMPANY_INFO.get("whatsapp", "2347068889883")).strip()
     clean_phone = "".join(filter(str.isdigit, raw_phone))
     message = quote("Hello Zentrix Energy, I would like to make an inquiry.")
-    whatsapp_url = "https://wa.me" + "/" + clean_phone + "?text=" + message
+
+    whatsapp_url = f"https://whatsapp.com{clean_phone}&text={message}"
+
     return dict(company=COMPANY_INFO, whatsapp_url=whatsapp_url)
+
 
 
 def send_quote_notification(quote):

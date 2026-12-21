@@ -230,11 +230,14 @@
     </footer>
 
     <!-- Floating WhatsApp Quick Button -->
-    <a href"{{ whatsapp_url }}" 
+    <a 
+    id="zentrix-whatsapp-btn"
+    href="{{ whatsapp_url }}" 
     target="_blank" 
     rel="noopener noreferrer" 
-    title="Chat with Zentrix Energy on WhatsApp"
-    aria-label="Chat with Zentrix Energy on WhatsApp"
+    onclick="event.stopPropagation(); window.open(this.href, '_blank', 'noopener,noreferrer'); return false;"
+    title="Chat with {{ company.name }} on WhatsApp"
+    aria-label="Chat with {{ company.name }} on WhatsApp"
     class="fixed bottom-5 right-5 z-50 inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-4 py-3 rounded-full shadow-lg transition-all">
         <svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path
