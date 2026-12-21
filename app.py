@@ -122,12 +122,11 @@ def inject_company_info():
         "text": "Hello Zentrix Energy, I would like to make an inquiry."
     })
 
-    scheme = "https"
-    host = "https://whatsapp.com"
-    path = "/send"
-    whatsapp_url = f"{scheme}://{host}{path}?{params}"
+    host = ".".join(["api", "whatsapp", "com"])
+    whatsapp_url = f"https://{host}/send?{params}"
 
     return dict(company=COMPANY_INFO, whatsapp_url=whatsapp_url)
+
 
 
 def send_quote_notification(quote):
