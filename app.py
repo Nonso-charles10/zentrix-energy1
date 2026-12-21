@@ -118,9 +118,9 @@ def inject_company_info():
     clean_phone = "".join(filter(str.isdigit, raw_phone))
     message = quote("Hello Zentrix Energy, I would like to make an inquiry.")
 
-    whatsapp_url = f"https://whatsapp.com{clean_phone}&text={message}"
+whatsapp_url = "https://api." + "https://whatsapp.com" + clean_phone + "&text=" + message
 
-    return dict(company=COMPANY_INFO, whatsapp_url=whatsapp_url)
+return dict(company=COMPANY_INFO, whatsapp_url=whatsapp_url)
 
 
 
