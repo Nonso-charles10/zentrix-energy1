@@ -110,9 +110,15 @@ COMPANY_INFO = {
     "location": "Lagos & Nationwide Delivery, Nigeria",
 }
 
+from urllib.parse import quote
+
 @app.context_processor
 def inject_company_info():
-    return dict(company=COMPANY_INFO)
+    raw_phone = str(COMPANY_INFO.get("whatsapp", "")).strip()
+    clean_phone = "".join(filter(str.isdigit, raw_phone))
+    message = quote("Hello Zentrix Energy, I would like to make an inquiry.")
+    whatsapp_url = "https://wa.me" + "/" + clean_phone + "?text=" + message
+    return dict(company=COMPANY_INFO, whatsapp_url=whatsapp_url)
 
 
 def send_quote_notification(quote):
